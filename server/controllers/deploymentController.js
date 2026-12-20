@@ -18,9 +18,10 @@ exports.createDeployment = async (req, res) => {
 };
 
 exports.getDeployments = async (req, res) => {
-  const { service, status } = req.query;
-  const page = Math.max(parseInt(req.query.page) || 1, 1);
-  const limit = Math.min(parseInt(req.query.limit) || 10, 50);
+  const { service, status, page: requestedPage, limit: requestedLimit } =
+    req.validatedQuery;
+  const page = requestedPage || 1;
+  const limit = requestedLimit || 10;
 
   const filter = { deployedBy: req.user._id };
   if (service) filter.service = service;
@@ -40,7 +41,7 @@ exports.getDeployments = async (req, res) => {
 
 exports.deleteDeployment = async (req, res) => {
   const deployment = await Deployment.findOneAndDelete({
-    _id: req.params.id,
+    _id: req.validatedParams.id,
     deployedBy: req.user._id,
   });
   if (!deployment) {

@@ -1,5 +1,5 @@
-module.exports = (schema) => (req, res, next) => {
-  const { error, value } = schema.validate(req.body, {
+module.exports = (schema, source = 'body') => (req, res, next) => {
+  const { error, value } = schema.validate(req[source], {
     abortEarly: false,   // report all errors, not just the first
     stripUnknown: true,  // drop fields we didn't expect
   });
@@ -10,6 +10,11 @@ module.exports = (schema) => (req, res, next) => {
       errors: error.details.map((d) => d.message),
     });
   }
-  req.body = value; // cleaned data (for example, email lowercased)
+  if (source === 'body') {
+    req.body = value;
+  } else {
+    const key = `validated${source[0].toUpperCase()}${source.slice(1)}`;
+    req[key] = value;
+  }
   next();
 };

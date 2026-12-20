@@ -1,0 +1,133 @@
+* { box-sizing: border-box; }
+
+:root {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body { margin: 0; min-width: 320px; background: #f4f7fb; }
+a { color: inherit; }
+.container { max-width: 1120px; margin: 28px auto 48px; padding: 0 20px; }
+.container h2 { margin: 0 0 18px; font-size: 26px; letter-spacing: -0.02em; }
+
+.navbar {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: #111827;
+  color: #fff;
+  padding: 12px 28px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
+}
+.navbar strong { font-size: 18px; letter-spacing: -0.02em; }
+.navbar .links { display: flex; align-items: center; gap: 4px; }
+.navbar .links a {
+  color: #cbd5e1;
+  padding: 9px 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.navbar .links a.active { color: #fff; background: #263449; }
+.navbar > div:last-child { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+.auth-box {
+  max-width: 400px;
+  margin: 72px auto;
+  background: #fff;
+  padding: 28px;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+.auth-box h2 { margin: 0 0 20px; text-align: center; }
+.auth-box form { display: flex; flex-direction: column; gap: 12px; }
+.auth-box p { text-align: center; margin-bottom: 0; }
+
+input, select {
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #d7dee8;
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  color: #172033;
+}
+input:focus, select:focus { outline: 2px solid #c9d8ff; border-color: #4f46e5; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 18px; }
+.row input, .row select { min-width: 160px; }
+
+.btn {
+  min-height: 40px;
+  background: #4f46e5;
+  color: #fff;
+  border: 0;
+  padding: 9px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn:hover { background: #4338ca; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.small { min-height: 32px; padding: 6px 10px; font-size: 13px; }
+.btn.red { background: #dc2626; }
+.btn.red:hover { background: #b91c1c; }
+.btn.gray { background: #64748b; }
+
+.error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 7px;
+}
+.muted { color: #64748b; }
+
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.card {
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  padding: 18px;
+  border-radius: 10px;
+  min-height: 104px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.card h3 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.03em; }
+.card p { margin: 0; color: #64748b; font-size: 14px; }
+.card.ok h3 { color: #15803d; }
+.card.warn h3 { color: #b45309; }
+.card.bad h3 { color: #dc2626; }
+
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e5eaf1; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #edf0f5; font-size: 14px; }
+th { background: #f8fafc; color: #475569; font-weight: 700; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fbfdff; }
+
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: #64748b; }
+.badge.success, .badge.healthy { background: #15803d; }
+.badge.failed, .badge.down { background: #dc2626; }
+.badge.rolled-back, .badge.degraded { background: #b45309; }
+.pager { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 18px 0; }
+
+@media (max-width: 760px) {
+  .navbar { align-items: flex-start; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; }
+  .navbar .links { order: 3; width: 100%; overflow-x: auto; }
+  .navbar .links a { white-space: nowrap; }
+  .navbar > div:last-child { margin-left: auto; }
+  .container { margin-top: 20px; padding: 0 14px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row { flex-direction: column; align-items: stretch; }
+  .row input, .row select, .row .btn { width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .cards { grid-template-columns: 1fr; }
+  .navbar .muted { display: none; }
+}

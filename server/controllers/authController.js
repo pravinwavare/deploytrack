@@ -1,9 +1,15 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { ALGORITHM, ISSUER, AUDIENCE } = require('../config/jwt');
 
 const signToken = (id) =>
-  jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '1d' });
+  jwt.sign({ id }, process.env.JWT_SECRET, {
+    expiresIn: '1d',
+    algorithm: ALGORITHM,
+    issuer: ISSUER,
+    audience: AUDIENCE,
+  });
 
 const userData = (u) => ({ id: u._id, name: u.name, email: u.email });
 
@@ -31,4 +37,8 @@ exports.login = async (req, res) => {
   }
 
   res.json({ success: true, token: signToken(user._id), user: userData(user) });
+};
+
+exports.getMe = async (req, res) => {
+  res.json({ success: true, data: userData(req.user) });
 };

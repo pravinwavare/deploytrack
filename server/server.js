@@ -1,16 +1,28 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
-const app = require('./app');
+const appModule = require('./app');
+const { validateEnvironment } = require('./config/environment');
 
-const PORT = process.env.PORT || 5000;
+let config;
+try {
+  config = validateEnvironment(process.env);
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
+
+const app = appModule.createApp(config.clientUrl);
 
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(config.mongoUri)
   .then(() => {
     console.log('MongoDB connected');
-    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+    app.listen(config.port, () => console.log(`Server running on port ${config.port}`));
   })
   .catch((err) => {
-    console.error('DB connection failed:', err.message);
+    console.error('DB connection failed:', {
+      name: err.constructor?.name || 'Error',
+      code: typeof err.code === 'number' ? err.code : undefined,
+    });
     process.exit(1);
   });

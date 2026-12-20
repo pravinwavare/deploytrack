@@ -7,9 +7,10 @@ exports.createService = async (req, res) => {
 };
 
 exports.getServices = async (req, res) => {
-  const { environment, status, search } = req.query;
-  const page = Math.max(parseInt(req.query.page) || 1, 1);
-  const limit = Math.min(parseInt(req.query.limit) || 10, 50);
+  const { environment, status, search, page: requestedPage, limit: requestedLimit } =
+    req.validatedQuery;
+  const page = requestedPage || 1;
+  const limit = requestedLimit || 10;
 
   const filter = { createdBy: req.user._id };
   if (environment) filter.environment = environment;
@@ -31,7 +32,10 @@ exports.getServices = async (req, res) => {
 };
 
 exports.getService = async (req, res) => {
-  const service = await Service.findOne({ _id: req.params.id, createdBy: req.user._id });
+  const service = await Service.findOne({
+    _id: req.validatedParams.id,
+    createdBy: req.user._id,
+  });
   if (!service) {
     return res.status(404).json({ success: false, message: 'Service not found' });
   }
@@ -40,7 +44,7 @@ exports.getService = async (req, res) => {
 
 exports.updateService = async (req, res) => {
   const service = await Service.findOneAndUpdate(
-    { _id: req.params.id, createdBy: req.user._id },
+    { _id: req.validatedParams.id, createdBy: req.user._id },
     req.body,
     { new: true, runValidators: true }
   );
@@ -52,12 +56,15 @@ exports.updateService = async (req, res) => {
 
 exports.deleteService = async (req, res) => {
   const service = await Service.findOneAndDelete({
-    _id: req.params.id,
+    _id: req.validatedParams.id,
     createdBy: req.user._id,
   });
   if (!service) {
     return res.status(404).json({ success: false, message: 'Service not found' });
   }
-  await Deployment.deleteMany({ service: service._id });
+  await Deployment.deleteMany({
+    service: service._id,
+    deployedBy: req.user._id,
+  });
   res.json({ success: true, message: 'Service and its deployments deleted' });
 };
