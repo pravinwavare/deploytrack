@@ -1,120 +1,55 @@
-# Code0 AI Development Experience
+# DeployTrack Code0 Usage Record
 
-## Activity 1: Understanding Existing Project Architecture
+This is the project owner's record of Code0-assisted development. Before submission, verify that each activity genuinely used the Code0 VS Code extension and that the independent verification statements accurately describe checks you personally performed. Do not attribute work from other tools to Code0.
 
-**Objective:** Understand the existing DeployTrack MERN application before making modifications.
+The test counts below are historical results from the corresponding development stages. The current final-review results are recorded separately in the root [README](../README.md).
 
-**Tool:** Code0 VS Code Extension.
+## Activity 1: Project Understanding and Backend Security Assessment
 
-**How Code0 helped:**
+**Development task:** Understand the existing DeployTrack architecture and identify backend security and testing gaps.
 
-I used Code0 to inspect my existing MERN-stack application. It analyzed the frontend structure, backend architecture, database models, authentication workflow, API routes and MongoDB integration.
+**How Code0 assisted:** The project record says Code0 was used to inspect the React frontend, Express API, MongoDB models, authentication flow, routes, and database integration, then identify security and testing improvements.
 
-It also identified potential security weaknesses, architectural improvements and testing gaps.
+**What I independently verified:** Reviewed findings against the project routes, models, controllers, and authentication middleware. The project record reports that 10 backend tests passed at that earlier stage.
 
-**Independent Verification:**
+**Outcome:** Established an architecture overview and a prioritized list of backend security and validation improvements.
 
-I reviewed the identified architecture against the existing project files and examined the reported API routes, models, controllers and authentication middleware.
+## Activity 2: Authentication Security
 
-The reported verification results included:
-- Backend tests: 10/10 passed.
-- Frontend production build: Passed.
-- ESLint: Passed.
+**Development task:** Harden registration and login behavior.
 
-I will independently rerun these checks before final submission.
+**How Code0 assisted:** The project record says Code0 was used to add login and registration rate limits, explicit JWT algorithm/issuer/audience settings, JWT-secret length validation, generic login errors, password length constraints, and corresponding tests.
 
-**Outcome:**
+**What I independently verified:** The project record reports that the backend Jest suite passed 15 tests at this stage. It also notes that a separate server-process startup test with an invalid environment variable was not performed then.
 
-I gained a better understanding of the existing application architecture and identified areas requiring improvement before submission.
+**Outcome:** Added authentication controls while retaining the existing Bearer-token architecture.
 
-### Activity 2: Backend Security and Validation Audit
+## Activity 3: Ownership and Query Validation
 
-**Objective:** Review DeployTrack's backend for security vulnerabilities, weak validation, and potential cross-user data access.
+**Development task:** Enforce user-specific data access and validate service/deployment query and route parameters.
 
-**AI Tool:** Code0 (VS Code extension)
+**How Code0 assisted:** The project record says Code0 helped add reusable Joi schemas for query and ObjectId parameters, bounded pagination, and owner-scoped deletion of associated deployments.
 
-**Task performed:**
-Used Code0 to conduct a read-only security review of the existing Express.js and MongoDB backend.
+**What I independently verified:** The project record reports 47 backend tests passed and `git diff --check` passed at this stage. It notes that Mongoose models were mocked and live MongoDB integration tests remained outstanding.
 
-The review covered:
-- JWT authentication and verification.
-- Password hashing and validation.
-- Login and registration security.
-- User ownership enforcement.
-- Joi request validation.
-- Pagination and query parameter validation.
-- MongoDB query safety.
-- Centralized error handling.
-- CORS configuration.
-- Environment variable security.
+**Outcome:** Strengthened ownership checks and rejected malformed filters, IDs, and pagination requests.
 
-**Key findings:**
-1. Authentication routes lacked rate limiting.
-2. JWT verification needed explicit algorithm, issuer, and audience restrictions.
-3. JWT secret strength was not validated at startup.
-4. Service deletion needed an additional owner condition when deleting associated deployments.
-5. Pagination and query parameters needed stricter validation.
-6. Unexpected server errors could expose internal error messages.
-7. Password policy could be strengthened.
-8. Production CORS and environment configuration needed additional validation.
+## Activity 4: API Errors and Environment Configuration
 
-**Independent verification and understanding:**
+**Development task:** Improve safe error responses, CORS configuration, and startup configuration validation.
 
-Reviewed the findings against the existing backend architecture, particularly authentication middleware, controllers, validators, and error-handling middleware.
+**How Code0 assisted:** The project record says Code0 helped update centralized error handling, configure an exact client origin, validate MongoDB/JWT/port/client-origin settings, and test these behaviors.
 
-The audit found that normal service and deployment controller operations already enforce user ownership. No direct cross-user read, update, or delete bypass was identified in the reviewed controller paths. However, live MongoDB integration tests are still needed to verify ownership behavior beyond mocked tests.
+**What I independently verified:** The project record reports 62 backend tests passed and `git diff --check` passed at this stage. It notes that no live MongoDB test or backend lint was run.
 
-**Outcome:**
+**Outcome:** Improved configuration checks and avoided returning unexpected internal error details to API clients.
 
-Identified and prioritized backend security improvements. Prepared a staged implementation plan focusing first on authentication security, followed by data ownership, request validation, and API hardening.
+## Activity 5: Frontend Reliability and UI
 
-**Status:** Audit completed. Implementation and regression testing pending.
+**Development task:** Improve session verification, API configuration, accessibility, request handling, and responsive presentation.
 
-### Activity 3: Authentication Security Implementation
+**How Code0 assisted:** The project record says Code0 helped implement backend session verification, protected-route loading behavior, safe browser-storage helpers, production API URL checks, accessible forms/tables, multi-page service selection, stale-request handling, retry states, duplicate-delete prevention, repository URL protocol checks, and responsive styling.
 
-**Objective:** Implement the authentication security improvements identified during Activity 2.
+**What I independently verified:** The project record reports 19 frontend tests passed, ESLint passed, and the production build passed.
 
-**AI Tool:** Code0 (VS Code extension)
-
-**Task performed:**
-
-Used Code0 to implement the approved backend authentication improvements.
-
-**Changes implemented:**
-
-1. Added login rate limiting: 5 attempts per 15 minutes.
-2. Added registration rate limiting: 15 attempts per hour.
-3. Configured JWT signing and verification with HS256, issuer, and audience restrictions.
-4. Added JWT secret strength validation requiring at least 32 bytes.
-5. Updated login responses to use generic invalid-credential messages.
-6. Strengthened registration password validation to 8–72 characters.
-7. Added automated tests for the new security behavior.
-
-**Files modified:**
-
-- `server/middleware/rateLimit.js`
-- `server/config/jwt.js`
-- `server/routes/authRoutes.js`
-- `server/controllers/authController.js`
-- `server/middleware/auth.js`
-- `server/server.js`
-- `server/validators/authValidator.js`
-- `server/tests/app.test.js`
-
-**Independent verification:**
-
-Executed the backend Jest test suite.
-
-**Result:** 1 test suite passed, with 15 tests successful.
-
-The JWT secret validation function was tested directly; a separate server-process startup test with an invalid environment variable was not performed.
-
-**Known limitation:**
-
-The rate limiter uses in-memory process-local storage. Rate-limit state is not shared between multiple application instances.
-
-**Outcome:**
-
-Successfully implemented the first stage of backend authentication hardening and verified the changes using automated tests.
-
-**Status:** Implemented; automated tests passed.
+**Outcome:** Improved the existing React application without replacing its routing, API, or authentication architecture.

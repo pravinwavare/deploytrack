@@ -5,17 +5,43 @@ export default function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
-    api
-      .get('/dashboard/summary')
-      .then((res) => setData(res.data.data))
-      .catch((err) => setError(errMsg(err)))
-      .finally(() => setLoading(false));
-  }, []);
+    const controller = new AbortController();
+    let active = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLoading(true);
+    setError('');
 
-  if (loading) return <p>Loading dashboard...</p>;
-  if (error) return <p className="error">{error}</p>;
+    api.get('/dashboard/summary', { signal: controller.signal })
+      .then((res) => {
+        if (active) setData(res.data.data);
+      })
+      .catch((err) => {
+        if (active && err.code !== 'ERR_CANCELED') setError(errMsg(err));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [reload]);
+
+  if (loading) return <p role="status">Loading dashboard...</p>;
+  if (error) {
+    return (
+      <div>
+        <p className="error" role="alert">{error}</p>
+        <button className="btn" onClick={() => setReload((count) => count + 1)}>
+          Retry
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -38,21 +64,33 @@ export default function Dashboard() {
       {data.recentDeployments.length === 0 ? (
         <p className="muted">No deployments yet. Add one from the Deployments page.</p>
       ) : (
-        <div className="table-wrap"><table>
-          <thead>
-            <tr><th>Service</th><th>Version</th><th>Status</th><th>Date</th></tr>
-          </thead>
-          <tbody>
-            {data.recentDeployments.map((d) => (
-              <tr key={d._id}>
-                <td>{d.service ? `${d.service.name} (${d.service.environment})` : 'Deleted service'}</td>
-                <td>{d.version}</td>
-                <td><span className={`badge ${d.status}`}>{d.status}</span></td>
-                <td>{new Date(d.createdAt).toLocaleString()}</td>
+        <div className="table-wrap">
+          <table>
+            <caption className="sr-only">Recent deployment records</caption>
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Version</th>
+                <th scope="col">Status</th>
+                <th scope="col">Date</th>
               </tr>
-            ))}
-          </tbody>
-        </table></div>
+            </thead>
+            <tbody>
+              {data.recentDeployments.map((deployment) => (
+                <tr key={deployment._id}>
+                  <td>
+                    {deployment.service
+                      ? `${deployment.service.name} (${deployment.service.environment})`
+                      : 'Deleted service'}
+                  </td>
+                  <td>{deployment.version}</td>
+                  <td><span className={`badge ${deployment.status}`}>{deployment.status}</span></td>
+                  <td>{new Date(deployment.createdAt).toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

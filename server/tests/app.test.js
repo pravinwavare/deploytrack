@@ -187,6 +187,20 @@ describe('authentication', () => {
     expect(success.body.data.email).toBe('test@example.com');
   });
 
+  test('returns a server error when the user lookup fails during session verification', async () => {
+    const { response: registered } = await registerUser();
+    User.findById.mockReturnValue({
+      select: jest.fn().mockRejectedValue(new Error('database unavailable')),
+    });
+
+    const response = await request(app)
+      .get('/api/auth/me')
+      .set(authHeader(registered.body.token));
+
+    expect(response.status).toBe(500);
+    expect(response.body.message).toBe('Internal server error');
+  });
+
   test('rejects JWTs signed with another algorithm or audience', async () => {
     const otherAlgorithmToken = jwt.sign(
       { id: user._id },

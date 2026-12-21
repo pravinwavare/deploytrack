@@ -27,31 +27,44 @@ export default function Register() {
   return (
     <div className="auth-box">
       <h2>Create account</h2>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <form onSubmit={submit}>
+        <label htmlFor="register-name">Name</label>
         <input
+          id="register-name"
           placeholder="Name"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
           required
         />
+        <label htmlFor="register-email">Email</label>
         <input
+          id="register-email"
           type="email"
           placeholder="Email"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           required
         />
+        <label htmlFor="register-password">Password</label>
         <input
+          id="register-password"
           type="password"
-          placeholder="Password (min 6 characters)"
+          placeholder="Password (8-72 characters)"
           value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })}
+          minLength={8}
+          maxLength={72}
+          aria-describedby="register-password-hint"
           required
         />
+        <span id="register-password-hint" className="muted">
+          Use 8 to 72 characters.
+        </span>
         <button className="btn" disabled={loading}>
           {loading ? 'Creating...' : 'Register'}
         </button>
+        {loading && <span className="sr-only" role="status">Creating your account...</span>}
       </form>
       <p>Already registered? <Link to="/login">Login</Link></p>
     </div>

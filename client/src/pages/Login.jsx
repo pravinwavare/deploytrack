@@ -27,16 +27,20 @@ export default function Login() {
   return (
     <div className="auth-box">
       <h2>Login to DeployTrack</h2>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <form onSubmit={submit}>
+        <label htmlFor="login-email">Email</label>
         <input
+          id="login-email"
           type="email"
           placeholder="Email"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           required
         />
+        <label htmlFor="login-password">Password</label>
         <input
+          id="login-password"
           type="password"
           placeholder="Password"
           value={form.password}
@@ -46,6 +50,7 @@ export default function Login() {
         <button className="btn" disabled={loading}>
           {loading ? 'Logging in...' : 'Login'}
         </button>
+        {loading && <span className="sr-only" role="status">Logging in...</span>}
       </form>
       <p>No account? <Link to="/register">Register</Link></p>
     </div>

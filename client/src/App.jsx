@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Services from './pages/Services';
 import Deployments from './pages/Deployments';
+import { apiConfiguration } from './api';
 
 function Layout() {
   return (
@@ -19,6 +20,14 @@ function Layout() {
 }
 
 export default function App() {
+  if (apiConfiguration.error) {
+    return (
+      <main className="container">
+        <p className="error" role="alert">{apiConfiguration.error}</p>
+      </main>
+    );
+  }
+
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
