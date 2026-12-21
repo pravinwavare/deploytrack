@@ -214,6 +214,8 @@ The backend tests use mocked Mongoose models with Jest and Supertest; they do no
 
 See [docs/screenshots/README.md](docs/screenshots/README.md) for the screenshot checklist. Do not include real credentials, personal information, or production data.
 
+Demo Video : https://youtu.be/08qlBLmwt68
+
 ## Code0 Development Record
 
 Code0 was used as an AI development assistant across these project activities:
