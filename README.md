@@ -226,7 +226,7 @@ Code0 was used as an AI development assistant across these project activities:
 4. Centralized error handling, CORS configuration, and environment startup validation.
 5. Frontend session handling, API configuration, accessibility, loading/error states, and responsive UI.
 
-The project-owner record is in [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md). Before submission, verify that each activity reflects genuine Code0 use and that the independent verification statements describe checks you personally performed.
+The project code 0  record is in [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md). Proper implementation given in this file.
 
 ## Known Limitations
 
